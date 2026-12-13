@@ -1,6 +1,6 @@
 module github.com/go-grpc-next-monorepo/apps/api
 
-go 1.25.0
+go 1.26.0
 
 replace github.com/go-grpc-next-monorepo/packages/proto => ../../packages/proto
 
@@ -15,7 +15,7 @@ require (
 	github.com/jackc/pgx/v5 v5.13.0
 	github.com/joho/godotenv v1.5.1
 	github.com/pressly/goose/v3 v3.27.0
-	github.com/redis/go-redis/v9 v9.22.0
+	github.com/redis/go-redis/v9 v9.24.1
 	github.com/rs/cors v1.11.1
 	google.golang.org/protobuf v1.36.12
 )
@@ -35,6 +35,6 @@ require (
 	go.uber.org/multierr v1.11.0 // indirect
 	golang.org/x/crypto v0.55.0 // indirect
 	golang.org/x/sync v0.22.0 // indirect
-	golang.org/x/sys v0.47.0 // indirect
+	golang.org/x/sys v0.50.0 // indirect
 	golang.org/x/text v0.41.0 // indirect
 )
