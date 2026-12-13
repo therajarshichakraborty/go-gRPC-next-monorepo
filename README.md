@@ -1,34 +1,10 @@
 <div align="center">
 
-<img src="https://skillicons.dev/icons?i=go,nextjs,ts&theme=dark" alt="Go, Next.js, TypeScript" height="64" />
-
 # Go + gRPC + Next.js Monorepo
 
 **A production-ready Turborepo template.** It combines a modular Go gRPC API, a Next.js 16 web app, a shared shadcn/ui design system and type-safe protobuf contracts used by both.
 
 Clone it, run three commands, and start writing features.
-
-<p>
-  <img alt="Go" src="https://img.shields.io/badge/Go-1.25+-00ADD8?style=for-the-badge&logo=go&logoColor=white" />
-  <img alt="gRPC" src="https://img.shields.io/badge/gRPC-ConnectRPC-244C5A?style=for-the-badge&logo=grpc&logoColor=white" />
-  <img alt="Next.js" src="https://img.shields.io/badge/Next.js-16-000000?style=for-the-badge&logo=nextdotjs&logoColor=white" />
-  <img alt="React" src="https://img.shields.io/badge/React-19-61DAFB?style=for-the-badge&logo=react&logoColor=black" />
-  <img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-5-3178C6?style=for-the-badge&logo=typescript&logoColor=white" />
-</p>
-<p>
-  <img alt="Turborepo" src="https://img.shields.io/badge/Turborepo-2-EF4444?style=for-the-badge&logo=turborepo&logoColor=white" />
-  <img alt="pnpm" src="https://img.shields.io/badge/pnpm-workspaces-F69220?style=for-the-badge&logo=pnpm&logoColor=white" />
-  <img alt="shadcn/ui" src="https://img.shields.io/badge/shadcn%2Fui-63%20components-000000?style=for-the-badge&logo=shadcnui&logoColor=white" />
-  <img alt="Tailwind CSS" src="https://img.shields.io/badge/Tailwind-v4-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white" />
-  <img alt="Buf" src="https://img.shields.io/badge/Buf-protobuf-0E5DF5?style=for-the-badge&logo=buf&logoColor=white" />
-</p>
-<p>
-  <img alt="PostgreSQL" src="https://img.shields.io/badge/PostgreSQL-17-4169E1?style=for-the-badge&logo=postgresql&logoColor=white" />
-  <img alt="Redis" src="https://img.shields.io/badge/Redis-7-DC382D?style=for-the-badge&logo=redis&logoColor=white" />
-  <img alt="Docker" src="https://img.shields.io/badge/Docker-Compose-2496ED?style=for-the-badge&logo=docker&logoColor=white" />
-  <img alt="GitHub Actions" src="https://img.shields.io/badge/CI-GitHub%20Actions-2088FF?style=for-the-badge&logo=githubactions&logoColor=white" />
-  <img alt="Zod" src="https://img.shields.io/badge/Zod-4-3E67B1?style=for-the-badge&logo=zod&logoColor=white" />
-</p>
 
 <img src="https://skillicons.dev/icons?i=go,nextjs,react,ts,tailwind,postgres,redis,docker,githubactions,pnpm&perline=10" alt="Tech stack" />
 
