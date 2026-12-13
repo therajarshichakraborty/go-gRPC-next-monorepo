@@ -36,59 +36,59 @@ Clone it, run three commands, and start writing features.
 
 ---
 
-## 📚 Table of contents
+## Table of contents
 
-1. [✨ Features](#-features)
-2. [🧰 Tech stack](#-tech-stack)
-3. [📁 Project structure](#-project-structure)
-4. [🚀 Quick start](#-quick-start)
-5. [📜 Scripts](#-scripts)
-6. [🔐 Environment variables](#-environment-variables)
-7. [🏗️ Architecture](#️-architecture)
-8. [📦 Packages guide](#-packages-guide)
+1. [Features](#features)
+2. [Tech stack](#tech-stack)
+3. [Project structure](#project-structure)
+4. [Quick start](#quick-start)
+5. [Scripts](#scripts)
+6. [Environment variables](#environment-variables)
+7. [Architecture](#architecture)
+8. [Packages guide](#packages-guide)
    - [apps/api: Go gRPC API](#appsapi-go-grpc-api)
    - [apps/web: Next.js app](#appsweb-nextjs-app)
    - [packages/proto: protobuf contracts](#packagesproto-protobuf-contracts)
    - [packages/ui: shadcn/ui design system](#packagesui-shadcnui-design-system)
    - [packages/eslint-config and packages/typescript-config](#packageseslint-config-and-packagestypescript-config)
-9. [🛠️ Utilities reference](#️-utilities-reference)
-10. [➕ Adding a feature](#-adding-a-feature-step-by-step)
-11. [🧹 Removing the demo feature](#-removing-the-demo-feature)
-12. [🐳 Docker and production](#-docker-and-production)
-13. [📈 Scaling to microservices](#-scaling-to-microservices)
-14. [🤖 CI/CD](#-cicd)
-15. [🩺 Troubleshooting](#-troubleshooting)
+9. [Utilities reference](#utilities-reference)
+10. [Adding a feature](#adding-a-feature-step-by-step)
+11. [Removing the demo feature](#removing-the-demo-feature)
+12. [Docker and production](#docker-and-production)
+13. [Scaling to microservices](#scaling-to-microservices)
+14. [CI/CD](#cicd)
+15. [Troubleshooting](#troubleshooting)
 
 ---
 
-## ✨ Features
+## Features
 
-|     | Feature                                 | Details                                                                                                                                                                                       |
-| --- | --------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 🔗  | **One contract, two languages**         | `.proto` files generate Go server code and TypeScript client code with Buf. The generators are pinned, so nothing has to be installed globally.                                               |
-| 🔌  | **One port, every protocol**            | The API serves gRPC, gRPC-Web and Connect (HTTP/JSON) on `:8080`, plus gRPC health checks, server reflection and `/healthz` and `/readyz` probes.                                             |
-| 🧱  | **Strictly layered modules**            | Every feature is a vertical slice: `model` → `schema` → `repository` → `service` → `controller` → `routes`.                                                                                   |
-| 🛡️  | **Validated configuration**             | All env vars are validated at boot: Go uses `caarlos0/env` and `validator`, the web app uses Zod. Bad config fails fast with a readable list.                                                 |
-| 🧾  | **Shared error and response contracts** | `ApiError`, `ApiResponse`, `asyncHandler` and `validate` on the web mirror `apperror`, `response`, `handler` and `validator` in Go. Both use the same error codes and the same JSON envelope. |
-| ⚡  | **Fast search at scale**                | Postgres `pg_trgm` GIN indexes, Redis cache-aside, and a tuned pgx pool.                                                                                                                      |
-| 🎨  | **Full design system**                  | All 63 shadcn/ui components live in a shared `@workspace/ui` package, with light and dark themes. Any shadcn-compatible registry works.                                                       |
-| 🐳  | **Production images**                   | A distroless API image of about 43 MB and a standalone Next.js image, both running as non-root users.                                                                                         |
-| 🧩  | **Microservice-ready**                  | Choose which modules a process serves with `ENABLED_MODULES`, and scale each domain independently.                                                                                            |
-| 🚫  | **No `src` folders**                    | Flat, predictable paths everywhere.                                                                                                                                                           |
+| Feature                                 | Details                                                                                                                                                                                       |
+| --------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **One contract, two languages**         | `.proto` files generate Go server code and TypeScript client code with Buf. The generators are pinned, so nothing has to be installed globally.                                               |
+| **One port, every protocol**            | The API serves gRPC, gRPC-Web and Connect (HTTP/JSON) on `:8080`, plus gRPC health checks, server reflection and `/healthz` and `/readyz` probes.                                             |
+| **Strictly layered modules**            | Every feature is a vertical slice: `model` → `schema` → `repository` → `service` → `controller` → `routes`.                                                                                   |
+| **Validated configuration**             | All env vars are validated at boot: Go uses `caarlos0/env` and `validator`, the web app uses Zod. Bad config fails fast with a readable list.                                                 |
+| **Shared error and response contracts** | `ApiError`, `ApiResponse`, `asyncHandler` and `validate` on the web mirror `apperror`, `response`, `handler` and `validator` in Go. Both use the same error codes and the same JSON envelope. |
+| **Fast search at scale**                | Postgres `pg_trgm` GIN indexes, Redis cache-aside, and a tuned pgx pool.                                                                                                                      |
+| **Full design system**                  | All 63 shadcn/ui components live in a shared `@workspace/ui` package, with light and dark themes. Any shadcn-compatible registry works.                                                       |
+| **Production images**                   | A distroless API image of about 43 MB and a standalone Next.js image, both running as non-root users.                                                                                         |
+| **Microservice-ready**                  | Choose which modules a process serves with `ENABLED_MODULES`, and scale each domain independently.                                                                                            |
+| **No `src` folders**                    | Flat, predictable paths everywhere.                                                                                                                                                           |
 
-## 🧰 Tech stack
+## Tech stack
 
 | Layer                                                                      | Technology                                                                                       |
 | -------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------ |
 | <img src="https://skillicons.dev/icons?i=go" height="20" /> **API**        | Go 1.25, ConnectRPC (gRPC compatible), pgx v5, goose, go-redis v9, slog, go-playground/validator |
 | <img src="https://skillicons.dev/icons?i=nextjs" height="20" /> **Web**    | Next.js 16 (App Router, Turbopack), React 19, TanStack Query 5, Zod 4                            |
 | <img src="https://skillicons.dev/icons?i=tailwind" height="20" /> **UI**   | shadcn/ui, Radix UI, Tailwind CSS v4, lucide-react, next-themes, sonner                          |
-| 🔗 **Contracts**                                                           | Protocol Buffers, Buf, protoc-gen-go, protoc-gen-connect-go, protoc-gen-es                       |
+| **Contracts**                                                              | Protocol Buffers, Buf, protoc-gen-go, protoc-gen-connect-go, protoc-gen-es                       |
 | <img src="https://skillicons.dev/icons?i=postgres" height="20" /> **Data** | PostgreSQL 17, Redis 7                                                                           |
 | <img src="https://skillicons.dev/icons?i=docker" height="20" /> **Ops**    | Docker Compose, multi-stage Dockerfiles, GitHub Actions, Dependabot                              |
 | <img src="https://skillicons.dev/icons?i=pnpm" height="20" /> **Monorepo** | Turborepo 2, pnpm workspaces, Go workspaces (`go.work`)                                          |
 
-## 📁 Project structure
+## Project structure
 
 ```text
 .
@@ -142,7 +142,7 @@ Clone it, run three commands, and start writing features.
 └── turbo.json                            Task pipeline
 ```
 
-## 🚀 Quick start
+## Quick start
 
 ### Prerequisites
 
@@ -191,7 +191,7 @@ curl http://localhost:8080/healthz
 curl http://localhost:8080/readyz
 ```
 
-## 📜 Scripts
+## Scripts
 
 Run these from the repository root.
 
@@ -214,7 +214,7 @@ Run these from the repository root.
 
 Filter any Turborepo task to one package, for example `pnpm turbo build --filter=api`.
 
-## 🔐 Environment variables
+## Environment variables
 
 Every variable is validated on startup. Each `.env.example` is the source of truth, and `pnpm env:init` copies them for you.
 
@@ -275,7 +275,7 @@ Every variable is validated on startup. Each `.env.example` is the source of tru
 - **API:** add a field to the right struct in `apps/api/internal/config/config.go` with `env`, `envDefault` and `validate` tags, and add it to `apps/api/.env.example`.
 - **Web:** add it to the schema and the values object in `apps/web/lib/env/server.ts`, or in `client.ts` for `NEXT_PUBLIC_*` variables. Then add it to `apps/web/.env.example`.
 
-## 🏗️ Architecture
+## Architecture
 
 ```text
 ┌──────────┐  HTTP/JSON  ┌─────────────────────────────┐  gRPC (HTTP/2)  ┌──────────────────────────────────┐
@@ -300,7 +300,7 @@ Every variable is validated on startup. Each `.env.example` is the source of tru
   { "success": false, "error": { "code": "INVALID_ARGUMENT", "message": "Validation failed", "fields": [{ "field": "pageSize", "message": "..." }] }, "timestamp": "..." }
   ```
 
-## 📦 Packages guide
+## Packages guide
 
 ### `apps/api`: Go gRPC API
 
@@ -459,7 +459,7 @@ Then run `pnpm ui:add @acme/fancy-card`.
 
 A new TS package only needs `"extends": "@workspace/typescript-config/react-library.json"` in its `tsconfig.json`.
 
-## 🛠️ Utilities reference
+## Utilities reference
 
 ### <img src="https://skillicons.dev/icons?i=go" height="20" /> Go (`apps/api/pkg`)
 
@@ -577,12 +577,12 @@ import { serverEnv } from "@/lib/env/server" // server only
 import { clientEnv } from "@/lib/env/client" // safe anywhere
 ```
 
-## ➕ Adding a feature (step by step)
+## Adding a feature (step by step)
 
 The example below adds an **orders** feature end to end.
 
 <details open>
-<summary><b>1️⃣ Define the contract</b></summary>
+<summary><b>1. Define the contract</b></summary>
 
 Create `packages/proto/definitions/order/v1/order.proto`:
 
@@ -618,7 +618,7 @@ Then run `pnpm generate`.
 </details>
 
 <details open>
-<summary><b>2️⃣ Add the database migration</b></summary>
+<summary><b>2. Add the database migration</b></summary>
 
 Create `apps/api/internal/database/migrations/00002_create_orders.sql`:
 
@@ -638,7 +638,7 @@ DROP TABLE IF EXISTS orders;
 </details>
 
 <details open>
-<summary><b>3️⃣ Build the API module</b></summary>
+<summary><b>3. Build the API module</b></summary>
 
 Copy `apps/api/internal/modules/user` to `apps/api/internal/modules/order`. Rename the types and adapt each layer file. The controller implements the generated `orderv1connect.OrderServiceHandler`, and `routes.go` mounts it:
 
@@ -661,7 +661,7 @@ return []modules.Module{
 </details>
 
 <details open>
-<summary><b>4️⃣ Build the web feature</b></summary>
+<summary><b>4. Build the web feature</b></summary>
 
 1. Create `apps/web/features/orders/` with the same layout as `features/users`.
 2. Call the API in `server/order.service.ts` with `getClient(OrderService)`.
@@ -671,7 +671,7 @@ return []modules.Module{
 </details>
 
 <details open>
-<summary><b>5️⃣ Verify</b></summary>
+<summary><b>5. Verify</b></summary>
 
 ```bash
 pnpm lint && pnpm typecheck && pnpm build
@@ -679,7 +679,7 @@ pnpm lint && pnpm typecheck && pnpm build
 
 </details>
 
-## 🧹 Removing the demo feature
+## Removing the demo feature
 
 The user search is fully isolated. Pick one option:
 
@@ -689,7 +689,7 @@ The user search is fully isolated. Pick one option:
 | **Unregister it**              | Remove `user.New(deps),` from `apps/api/internal/app/registry.go` and the `<UserSearch />` import from the home page                                                                                                     |
 | **Delete it completely**       | Delete `apps/api/internal/modules/user`, `apps/web/features/users`, `apps/web/app/api/users`, `packages/proto/definitions/user`, and `00001_create_users.sql` (before your first real deploy). Then run `pnpm generate`. |
 
-## 🐳 Docker and production
+## Docker and production
 
 ```bash
 pnpm docker:up      # Postgres and Redis for local development
@@ -706,15 +706,15 @@ Both images build from the **repository root**: `docker build -f apps/api/Docker
 
 **Production checklist:**
 
-- ✅ Set `APP_ENV=production` and `LOG_FORMAT=json`.
-- ✅ Use strong database credentials and `sslmode=require` in `DATABASE_URL`.
-- ✅ Point `CORS_ALLOWED_ORIGINS` at your real domains.
-- ✅ Consider `GRPC_REFLECTION=false` on public endpoints.
-- ✅ Run migrations from a single release job (`DATABASE_RUN_MIGRATIONS=true` on one instance), and set `DATABASE_RUN_SEEDERS=false`.
-- ✅ Wire the probes: API `GET /healthz` (liveness) and `GET /readyz` (readiness), gRPC `grpc.health.v1.Health/Check`, web `GET /api/health`.
-- ✅ SIGTERM drains in-flight requests within `HTTP_SHUTDOWN_TIMEOUT`.
+- Set `APP_ENV=production` and `LOG_FORMAT=json`.
+- Use strong database credentials and `sslmode=require` in `DATABASE_URL`.
+- Point `CORS_ALLOWED_ORIGINS` at your real domains.
+- Consider `GRPC_REFLECTION=false` on public endpoints.
+- Run migrations from a single release job (`DATABASE_RUN_MIGRATIONS=true` on one instance), and set `DATABASE_RUN_SEEDERS=false`.
+- Wire the probes: API `GET /healthz` (liveness) and `GET /readyz` (readiness), gRPC `grpc.health.v1.Health/Check`, web `GET /api/health`.
+- SIGTERM drains in-flight requests within `HTTP_SHUTDOWN_TIMEOUT`.
 
-## 📈 Scaling to microservices
+## Scaling to microservices
 
 Modules depend only on the `modules.Module` contract, so **the same image can run as many independent services:**
 
@@ -728,7 +728,7 @@ ENABLED_MODULES=orders ./api   # order-service deployment
 - **Horizontal scale:** the API is stateless. Add replicas freely, and size `DATABASE_MAX_CONNS` per instance against Postgres `max_connections`, or put PgBouncer in front.
 - **Read scaling:** add read replicas inside the repository layer. Services and controllers do not change.
 
-## 🤖 CI/CD
+## CI/CD
 
 `.github/workflows/ci.yml` runs on every push and pull request:
 
@@ -740,7 +740,7 @@ ENABLED_MODULES=orders ./api   # order-service deployment
 
 Dependabot (`.github/dependabot.yml`) opens weekly updates for npm, Go modules, Docker base images and GitHub Actions. PR and issue templates live in `.github/`.
 
-## 🩺 Troubleshooting
+## Troubleshooting
 
 <details>
 <summary><b>The API exits with <code>invalid environment</code></b></summary>
