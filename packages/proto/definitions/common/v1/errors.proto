@@ -1,0 +1,17 @@
+/*
+ * Shared error detail contracts.
+ * The API attaches ValidationErrorDetail to INVALID_ARGUMENT errors so every client
+ * can show precise, per-field validation messages in any language.
+ */
+syntax = "proto3";
+
+package common.v1;
+
+message FieldViolation {
+  string field = 1;
+  string description = 2;
+}
+
+message ValidationErrorDetail {
+  repeated FieldViolation violations = 1;
+}

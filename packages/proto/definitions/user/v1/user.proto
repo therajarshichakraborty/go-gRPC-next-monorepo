@@ -1,0 +1,47 @@
+/*
+ * User service contract.
+ * Single source of truth for the user domain shared by the Go API and the
+ * Next.js web app. Code for both languages is generated from this file.
+ */
+syntax = "proto3";
+
+package user.v1;
+
+import "common/v1/pagination.proto";
+import "google/protobuf/timestamp.proto";
+
+service UserService {
+  rpc SearchUsers(SearchUsersRequest) returns (SearchUsersResponse) {
+    option idempotency_level = NO_SIDE_EFFECTS;
+  }
+  rpc GetUser(GetUserRequest) returns (GetUserResponse) {
+    option idempotency_level = NO_SIDE_EFFECTS;
+  }
+}
+
+message User {
+  string id = 1;
+  string name = 2;
+  string email = 3;
+  string role = 4;
+  google.protobuf.Timestamp created_at = 5;
+  google.protobuf.Timestamp updated_at = 6;
+}
+
+message SearchUsersRequest {
+  string query = 1;
+  common.v1.PageRequest pagination = 2;
+}
+
+message SearchUsersResponse {
+  repeated User users = 1;
+  common.v1.PageInfo page_info = 2;
+}
+
+message GetUserRequest {
+  string id = 1;
+}
+
+message GetUserResponse {
+  User user = 1;
+}

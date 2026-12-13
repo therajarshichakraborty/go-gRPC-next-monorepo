@@ -1,0 +1,14 @@
+{
+  "name": "api",
+  "version": "0.0.1",
+  "private": true,
+  "scripts": {
+    "dev": "go run ./cmd/server",
+    "build": "go build -trimpath -ldflags=\"-s -w\" -o bin/api ./cmd/server",
+    "start": "./bin/api",
+    "lint": "go vet ./...",
+    "format": "gofmt -w .",
+    "typecheck": "go build ./...",
+    "tidy": "go mod tidy"
+  }
+}

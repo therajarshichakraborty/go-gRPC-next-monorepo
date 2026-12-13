@@ -1,0 +1,22 @@
+/*
+ * Shared pagination contracts.
+ * Every list or search RPC in every service reuses these messages so that
+ * clients can page through results the same way across the whole platform.
+ */
+syntax = "proto3";
+
+package common.v1;
+
+message PageRequest {
+  int32 page = 1;
+  int32 page_size = 2;
+}
+
+message PageInfo {
+  int32 page = 1;
+  int32 page_size = 2;
+  int64 total_items = 3;
+  int32 total_pages = 4;
+  bool has_next = 5;
+  bool has_previous = 6;
+}

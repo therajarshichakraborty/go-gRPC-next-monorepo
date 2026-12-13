@@ -1,7 +1,10 @@
-.next
-node_modules
-coverage
-dist
-logs
-public
-*.log
+node_modules/
+.next/
+.turbo/
+dist/
+bin/
+coverage/
+.pnpm-store/
+pnpm-lock.yaml
+packages/proto/gen/
+apps/api/
