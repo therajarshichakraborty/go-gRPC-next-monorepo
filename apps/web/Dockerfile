@@ -4,7 +4,7 @@
 # Uses turbo prune to copy only the workspaces the web app depends on, installs
 # them with a cached pnpm store and ships the standalone server as a non-root user.
 
-FROM node:24-alpine AS base
+FROM node:25-alpine AS base
 RUN apk add --no-cache libc6-compat && corepack enable
 WORKDIR /app
 
@@ -26,7 +26,7 @@ ENV NEXT_PUBLIC_APP_NAME=$NEXT_PUBLIC_APP_NAME \
     NEXT_TELEMETRY_DISABLED=1
 RUN pnpm turbo build --filter=web
 
-FROM node:24-alpine AS runner
+FROM node:25-alpine AS runner
 WORKDIR /app
 ENV NODE_ENV=production NEXT_TELEMETRY_DISABLED=1 PORT=3000 HOSTNAME=0.0.0.0
 RUN addgroup -S -g 1001 nodejs && adduser -S -u 1001 -G nodejs nextjs
