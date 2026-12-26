@@ -1,6 +1,6 @@
 module github.com/go-grpc-next-monorepo/apps/api
 
-go 1.25.0
+go 1.26.0
 
 replace github.com/go-grpc-next-monorepo/packages/proto => ../../packages/proto
 
@@ -8,7 +8,7 @@ require (
 	connectrpc.com/connect v1.21.0
 	connectrpc.com/cors v0.1.0
 	connectrpc.com/grpchealth v1.5.0
-	connectrpc.com/grpcreflect v1.3.0
+	connectrpc.com/grpcreflect v1.3.1
 	github.com/caarlos0/env/v11 v11.4.1
 	github.com/go-grpc-next-monorepo/packages/proto v0.0.0-00010101000000-000000000000
 	github.com/go-playground/validator/v10 v10.30.4
