@@ -4,7 +4,7 @@
 # Built from the repository root so the shared protobuf module is available.
 # The result is a static binary running as a non-root user on distroless.
 
-FROM golang:1.25-alpine AS build
+FROM golang:1.27-alpine AS build
 WORKDIR /workspace
 ENV CGO_ENABLED=0 GOWORK=off
 
